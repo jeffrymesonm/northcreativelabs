@@ -214,6 +214,9 @@ function wireContactLinks() {
     setHref('floatingWhatsapp', waBase);
     setHref('footerWhatsapp', waBase);
     setHref('footerEmail', 'mailto:' + CONTACT.email);
+    setHref('contactEmail', 'mailto:' + CONTACT.email);
+    const contactEmail = document.getElementById('contactEmail');
+    if (contactEmail) contactEmail.textContent = CONTACT.email;
     setHref('footerInstagram', CONTACT.instagram);
     setHref('ctaWhatsapp', waBase + '?text=' + encodeURIComponent(greeting));
 }
@@ -323,7 +326,7 @@ function applyTheme(theme) {
 
     // Sincroniza el color de la barra del navegador con el fondo del tema.
     const meta = document.querySelector('meta[name="theme-color"]');
-    if (meta) meta.setAttribute('content', theme === 'light' ? '#fafafa' : '#050505');
+    if (meta) meta.setAttribute('content', theme === 'light' ? '#f4f2ee' : '#020206');
 
     // Muestra el icono de la acción disponible: sol en oscuro, luna en claro.
     const toggle = document.getElementById('themeToggle');
@@ -382,23 +385,21 @@ document.addEventListener('DOMContentLoaded', () => {
     });
 
     // ── Animaciones de aparición al hacer scroll ──
-    const observer = new IntersectionObserver((entries, obs) => {
+    // Los elementos con [data-reveal] parten ocultos por CSS (solo si hay JS) y
+    // reciben .is-in al entrar en pantalla. Los hermanos se escalonan un poco.
+    const revealObserver = new IntersectionObserver((entries, obs) => {
         entries.forEach(entry => {
-            if (entry.isIntersecting) {
-                entry.target.style.opacity = '1';
-                entry.target.style.transform = 'translateY(0)';
-                obs.unobserve(entry.target);
-            }
+            if (!entry.isIntersecting) return;
+            const el = entry.target;
+            const siblings = el.parentElement ? Array.from(el.parentElement.children).filter(c => c.hasAttribute('data-reveal')) : [];
+            const order = Math.max(0, siblings.indexOf(el));
+            el.style.transitionDelay = Math.min(order % 3, 2) * 90 + 'ms';
+            el.classList.add('is-in');
+            obs.unobserve(el);
         });
-    }, { root: null, rootMargin: '0px', threshold: 0.1 });
+    }, { root: null, rootMargin: '0px 0px -8% 0px', threshold: 0.12 });
 
-    document.querySelectorAll('.section, .service-card, .portfolio-item, .pricing-card, .testimonial-card')
-        .forEach(sec => {
-            sec.style.opacity = '0';
-            sec.style.transform = 'translateY(30px)';
-            sec.style.transition = 'opacity 0.6s ease-out, transform 0.6s ease-out';
-            observer.observe(sec);
-        });
+    document.querySelectorAll('[data-reveal]').forEach(el => revealObserver.observe(el));
 
     // ── Paso 1: WhatsApp (principal) + email (alternativa) + guardado en Supabase ──
     const form = document.getElementById('leadForm');
@@ -551,7 +552,8 @@ document.addEventListener('DOMContentLoaded', () => {
             const target = document.querySelector(href);
             if (!target) return;
             e.preventDefault();
-            const offset = 100;
+            // Las secciones "pegajosas" (hero y carrusel) deben empezar justo arriba
+            const offset = target.matches('.hero, .work') ? 0 : 100;
             const elementPosition = target.getBoundingClientRect().top - document.body.getBoundingClientRect().top;
             window.scrollTo({ top: elementPosition - offset, behavior: 'smooth' });
         });
@@ -569,7 +571,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
     // ── Resaltar en el nav la sección visible actualmente ──
     const navLinks = document.querySelectorAll('.desktop-nav a');
-    const spySections = ['services', 'portfolio', 'about', 'pricing', 'faq']
+    const spySections = ['services', 'portfolio', 'templates', 'about', 'pricing', 'faq']
         .map(id => document.getElementById(id))
         .filter(Boolean);
     if (navLinks.length && spySections.length) {
@@ -583,17 +585,28 @@ document.addEventListener('DOMContentLoaded', () => {
         spySections.forEach(s => navSpy.observe(s));
     }
 
-    // ── Barra CTA fija en móvil: se muestra al dejar atrás el hero ──
+    // ── Barra CTA fija en móvil: se muestra al dejar atrás el hero y se
+    //    oculta mientras el formulario de cotización está en pantalla ──
     const ctaBar = document.getElementById('mobileCtaBar');
     const heroSection = document.querySelector('.hero');
+    const formSection = document.getElementById('hero-form');
     if (ctaBar && heroSection) {
-        const ctaSpy = new IntersectionObserver((entries) => {
-            entries.forEach(entry => {
-                const pastHero = !entry.isIntersecting;
-                ctaBar.classList.toggle('show', pastHero);
-                document.body.classList.toggle('cta-bar-visible', pastHero);
-            });
-        }, { rootMargin: '-70px 0px 0px 0px', threshold: 0 });
-        ctaSpy.observe(heroSection);
+        let pastHero = false;
+        let formVisible = false;
+        const syncCtaBar = () => {
+            const show = pastHero && !formVisible;
+            ctaBar.classList.toggle('show', show);
+            document.body.classList.toggle('cta-bar-visible', show);
+        };
+        new IntersectionObserver(([entry]) => {
+            pastHero = !entry.isIntersecting;
+            syncCtaBar();
+        }, { rootMargin: '-70px 0px 0px 0px', threshold: 0 }).observe(heroSection);
+        if (formSection) {
+            new IntersectionObserver(([entry]) => {
+                formVisible = entry.isIntersecting;
+                syncCtaBar();
+            }, { threshold: 0.15 }).observe(formSection);
+        }
     }
 });

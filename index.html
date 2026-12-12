@@ -5,10 +5,11 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>North Creative Labs | Soluciones Digitales Premium</title>
     <meta name="description" content="Diseño moderno y soluciones funcionales para freelancers y negocios locales. Premium, accesible y orientado a resultados.">
-    <meta name="theme-color" content="#050505">
+    <meta name="theme-color" content="#020206">
     <!-- Tema: aplica la preferencia guardada antes del primer render (evita parpadeo) -->
     <script>
         (function () {
+            document.documentElement.classList.add('js');
             try {
                 var saved = localStorage.getItem('theme');
                 var theme = saved || (window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark');
@@ -37,10 +38,12 @@
 
     <link rel="icon" type="image/png" href="assets/favicon.png">
     <link rel="apple-touch-icon" href="assets/favicon.png">
-    <link rel="stylesheet" href="styles.css?v=4">
+    <link rel="stylesheet" href="styles.css?v=6">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+    <link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js" crossorigin>
     <script src="https://unpkg.com/lucide@latest"></script>
 
     <!-- Datos estructurados para Google (negocio de servicios) -->
@@ -59,18 +62,18 @@
     </script>
 </head>
 <body>
-    <div class="grain-overlay"></div>
-    <div class="glow-bg"></div>
+    <div class="grain-overlay" aria-hidden="true"></div>
 
     <header class="navbar">
-        <div class="container nav-container">
-            <div class="logo">
-                <img src="assets/logo.png" alt="North Creative Labs" class="logo-img">
+        <div class="nav-shell">
+            <a href="#top" class="logo" aria-label="North Creative Labs">
+                <img src="assets/logo.png" alt="" class="logo-img">
                 <span class="logo-text">North Creative Labs</span>
-            </div>
-            <nav class="desktop-nav">
+            </a>
+            <nav class="desktop-nav" aria-label="Secciones">
                 <a href="#services" data-i18n="nav_services">Servicios</a>
                 <a href="#portfolio" data-i18n="nav_portfolio">Portafolio</a>
+                <a href="#templates" data-i18n="nav_templates">Templates</a>
                 <a href="#about" data-i18n="nav_about">Nosotros</a>
                 <a href="#pricing" data-i18n="nav_pricing">Precios</a>
                 <a href="#faq" data-i18n="nav_faq">FAQ</a>
@@ -86,7 +89,7 @@
                 <button type="button" class="theme-toggle" id="themeToggle" aria-label="Cambiar tema" title="Cambiar tema">
                     <i data-lucide="moon"></i>
                 </button>
-                <a href="#hero-form" class="btn btn-outline btn-sm nav-cta" data-i18n="nav_cta">Cotizar Proyecto</a>
+                <a href="#hero-form" class="btn btn-primary btn-sm nav-cta" data-i18n="nav_cta">Cotizar Proyecto</a>
                 <!-- Botón de menú móvil -->
                 <button type="button" class="menu-toggle" id="menuToggle" aria-label="Abrir menú" aria-expanded="false" aria-controls="mobileMenu">
                     <i data-lucide="menu"></i>
@@ -98,6 +101,7 @@
         <nav class="mobile-menu" id="mobileMenu" aria-label="Menú principal">
             <a href="#services" data-i18n="nav_services">Servicios</a>
             <a href="#portfolio" data-i18n="nav_portfolio">Portafolio</a>
+            <a href="#templates" data-i18n="nav_templates">Templates</a>
             <a href="#about" data-i18n="nav_about">Nosotros</a>
             <a href="#pricing" data-i18n="nav_pricing">Precios</a>
             <a href="#faq" data-i18n="nav_faq">FAQ</a>
@@ -112,32 +116,615 @@
     </header>
 
     <main>
-        <!-- 1. HERO + 2. FORMULARIO -->
-        <section class="hero">
-            <div class="container hero-grid">
-                <div class="hero-content">
-                    <div class="badge" data-i18n="hero_badge">Premium Accesible &centerdot; Rápido</div>
-                    <h1 class="headline" data-i18n="hero_headline" data-i18n-html>Diseño web que <span class="accent-text">Convierte Visitas</span> en Clientes Reales</h1>
-                    <p class="subheadline" data-i18n="hero_sub">Creación de sitios y soluciones digitales para freelancers y negocios locales. Dejamos las complicaciones atrás y nos enfocamos en tus resultados.</p>
+        <!-- 1. HERO: túnel 3D de pantallas con portadas de nuestras plantillas (tunnel.js) -->
+        <section class="hero zone-dark" id="top">
+            <div class="hero-sticky">
+                <div class="hero-fallback" aria-hidden="true"></div>
+                <canvas class="hero-canvas" id="heroCanvas" aria-hidden="true"></canvas>
+                <div class="hero-vignette" aria-hidden="true"></div>
+                <div class="hero-portal" aria-hidden="true"></div>
 
+                <div class="hero-intro" data-hero-intro>
+                    <p class="eyebrow hero-eyebrow">North Creative Labs <span aria-hidden="true">&middot;</span> <span data-i18n="hero_badge">Premium Accesible &middot; Rápido</span></p>
+                    <h1 class="hero-title" data-i18n="hero_headline" data-i18n-html>Diseño web que <span class="accent-text">Convierte Visitas</span> en Clientes Reales</h1>
+                    <p class="hero-sub" data-i18n="hero_sub">Creación de sitios y soluciones digitales para freelancers y negocios locales. Dejamos las complicaciones atrás y nos enfocamos en tus resultados.</p>
                     <div class="hero-actions">
                         <a href="#hero-form" class="btn btn-primary btn-lg">
                             <span data-i18n="hero_cta_quote">Solicitar cotización</span>
                             <i data-lucide="arrow-right"></i>
                         </a>
-                        <p class="micro-trust"><i data-lucide="shield-check"></i> <span data-i18n="hero_microtrust">Proceso simple. Implementación rápida.</span></p>
+                        <a href="#templates" class="btn btn-ghost btn-lg">
+                            <span data-i18n="hero_templates_btn">Ver templates</span>
+                        </a>
                     </div>
+                    <p class="scroll-cue" aria-hidden="true"><span data-i18n="hero_scroll">Desliza para entrar</span></p>
+                </div>
 
-                    <!-- 7. CONFIANZA / BULLETS -->
-                    <div class="trust-bullets">
-                        <div class="trust-item"><i data-lucide="smartphone"></i> <span data-i18n="trust_responsive">Diseño Responsive</span></div>
-                        <div class="trust-item"><i data-lucide="zap"></i> <span data-i18n="trust_fast">Entrega Rápida</span></div>
-                        <div class="trust-item"><i data-lucide="headphones"></i> <span data-i18n="trust_support">Soporte Incluido</span></div>
-                        <div class="trust-item"><i data-lucide="trending-up"></i> <span data-i18n="trust_business">Enfoque en Negocio</span></div>
+                <!-- Capítulos que aparecen durante la caída por el túnel (data-chapter = tramo del progreso) -->
+                <div class="hero-chapter chapter-left" data-chapter="0.16,0.40">
+                    <span class="chapter-num">01</span>
+                    <h2 class="chapter-title" data-i18n="ch1_title">Cada pantalla es un sitio real.</h2>
+                    <p data-i18n="ch1_text">Las paredes de este túnel son portadas de nuestras plantillas: más de 60 diseños listos para adaptar a tu negocio.</p>
+                </div>
+                <div class="hero-chapter chapter-right" data-chapter="0.42,0.66">
+                    <span class="chapter-num">02</span>
+                    <h2 class="chapter-title" data-i18n="ch2_title">Hecho a la medida de tu marca.</h2>
+                    <p data-i18n="ch2_text">Partimos de una base probada y la ajustamos a tus colores, tus textos y tus clientes.</p>
+                </div>
+                <div class="hero-chapter chapter-left" data-chapter="0.68,1">
+                    <span class="chapter-num">03</span>
+                    <h2 class="chapter-title" data-i18n="ch3_title">Listo en días, no en meses.</h2>
+                    <p data-i18n="ch3_text">Una landing simple suele estar lista en 3 a 7 días, con soporte incluido después del lanzamiento.</p>
+                    <a href="#hero-form" class="btn btn-primary">
+                        <span data-i18n="hero_cta_quote">Solicitar cotización</span>
+                        <i data-lucide="arrow-right"></i>
+                    </a>
+                </div>
+
+                <div class="hero-progress" aria-hidden="true"><span></span></div>
+            </div>
+        </section>
+
+        <!-- 2. SERVICIOS (bento con iconos de partículas) -->
+        <section class="section services" id="services">
+            <div class="container">
+                <header class="section-head" data-reveal>
+                    <p class="eyebrow" data-i18n="nav_services">Servicios</p>
+                    <h2 class="display" data-i18n="services_title">Soluciones Simples</h2>
+                    <p class="lead" data-i18n="services_sub">Diseñamos herramientas digitales sin rodeos.</p>
+                </header>
+
+                <div class="bento">
+                    <article class="bento-card span-8 tall" data-reveal>
+                        <div class="particle-icon" data-particles><i data-lucide="layout"></i></div>
+                        <div class="bento-body">
+                            <div class="bento-title-row"><h3 data-i18n="svc_landing_t">Landing Pages</h3><span class="bento-num">01</span></div>
+                            <p data-i18n="svc_landing_d">Páginas de un solo objetivo, perfectas para captar clientes.</p>
+                            <ul class="tags"><li data-i18n="tag_landing_1">Captación</li><li data-i18n="tag_landing_2">Formularios</li></ul>
+                        </div>
+                    </article>
+                    <article class="bento-card span-4 tall" data-reveal>
+                        <div class="particle-icon" data-particles><i data-lucide="user-circle"></i></div>
+                        <div class="bento-body">
+                            <div class="bento-title-row"><h3 data-i18n="svc_portfolio_t">Portafolios Personales</h3><span class="bento-num">02</span></div>
+                            <p data-i18n="svc_portfolio_d">Destaca tu trabajo como freelancer con un diseño premium.</p>
+                            <ul class="tags"><li data-i18n="tag_portfolio_1">Marca personal</li><li data-i18n="tag_portfolio_2">Galería</li></ul>
+                        </div>
+                    </article>
+                    <article class="bento-card span-4" data-reveal>
+                        <div class="particle-icon" data-particles><i data-lucide="building-2"></i></div>
+                        <div class="bento-body">
+                            <div class="bento-title-row"><h3 data-i18n="svc_business_t">Sitios de Negocios</h3><span class="bento-num">03</span></div>
+                            <p data-i18n="svc_business_d">Presencia oficial para tu restaurante, salón o consultorio.</p>
+                            <ul class="tags"><li data-i18n="tag_business_1">Restaurantes</li><li data-i18n="tag_business_2">Salones</li></ul>
+                        </div>
+                    </article>
+                    <article class="bento-card span-4" data-reveal>
+                        <div class="particle-icon" data-particles><i data-lucide="briefcase"></i></div>
+                        <div class="bento-body">
+                            <div class="bento-title-row"><h3 data-i18n="svc_service_t">Páginas de Servicios</h3><span class="bento-num">04</span></div>
+                            <p data-i18n="svc_service_d">Explica lo que haces y atrae solicitudes directas.</p>
+                            <ul class="tags"><li data-i18n="tag_service_1">Solicitudes</li><li data-i18n="tag_service_2">WhatsApp</li></ul>
+                        </div>
+                    </article>
+                    <article class="bento-card span-4" data-reveal>
+                        <div class="particle-icon" data-particles><i data-lucide="shopping-bag"></i></div>
+                        <div class="bento-body">
+                            <div class="bento-title-row"><h3 data-i18n="svc_store_t">Tiendas Online</h3><span class="bento-num">05</span></div>
+                            <p data-i18n="svc_store_d">Catálogos y tiendas básicas para empezar a vender ya.</p>
+                            <ul class="tags"><li data-i18n="tag_store_1">Catálogo</li><li data-i18n="tag_store_2">Pagos online</li></ul>
+                        </div>
+                    </article>
+                    <article class="bento-card span-4" data-reveal>
+                        <div class="particle-icon" data-particles><i data-lucide="calendar"></i></div>
+                        <div class="bento-body">
+                            <div class="bento-title-row"><h3 data-i18n="svc_booking_t">Sistemas de Reserva</h3><span class="bento-num">06</span></div>
+                            <p data-i18n="svc_booking_d">Agendamiento de citas integrado fácil de usar.</p>
+                            <ul class="tags"><li data-i18n="tag_booking_1">Citas</li><li data-i18n="tag_booking_2">Calendario</li></ul>
+                        </div>
+                    </article>
+                    <article class="bento-card span-8" data-reveal>
+                        <div class="particle-icon" data-particles><i data-lucide="search"></i></div>
+                        <div class="bento-body">
+                            <div class="bento-title-row"><h3 data-i18n="svc_seo_t">Posicionamiento SEO</h3><span class="bento-num">07</span></div>
+                            <p data-i18n="svc_seo_d">Aparece en Google y haz que más clientes te encuentren.</p>
+                            <ul class="tags"><li data-i18n="tag_seo_1">Google</li><li data-i18n="tag_seo_2">Búsqueda local</li></ul>
+                        </div>
+                    </article>
+                    <article class="bento-card span-6" data-reveal>
+                        <div class="particle-icon" data-particles><i data-lucide="wrench"></i></div>
+                        <div class="bento-body">
+                            <div class="bento-title-row"><h3 data-i18n="svc_admin_t">Administración y Mantenimiento</h3><span class="bento-num">08</span></div>
+                            <p data-i18n="svc_admin_d">¿Ya tienes web? La administramos y mantenemos siempre segura y actualizada.</p>
+                            <ul class="tags"><li data-i18n="tag_admin_1">Seguridad</li><li data-i18n="tag_admin_2">Actualizaciones</li></ul>
+                        </div>
+                    </article>
+                    <article class="bento-card span-6" data-reveal>
+                        <div class="particle-icon" data-particles><i data-lucide="gauge"></i></div>
+                        <div class="bento-body">
+                            <div class="bento-title-row"><h3 data-i18n="svc_optimization_t">Optimización</h3><span class="bento-num">09</span></div>
+                            <p data-i18n="svc_optimization_d">Mejoramos la velocidad y el rendimiento de tu sitio existente.</p>
+                            <ul class="tags"><li data-i18n="tag_opt_1">Velocidad</li><li data-i18n="tag_opt_2">Rendimiento</li></ul>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- 3. PORTAFOLIO: carrusel curvo de plantillas ligado al scroll (effects.js) -->
+        <section class="work" id="portfolio" data-reel style="--n: 8">
+            <div class="work-sticky">
+                <div class="work-head">
+                    <p class="eyebrow" data-i18n="work_eyebrow">Plantillas destacadas</p>
+                    <h2 class="sr-only" data-i18n="portfolio_title">Calidad de Agencia</h2>
+                </div>
+
+                <div class="work-ruler" role="group" aria-label="Plantillas">
+                    <button type="button" data-reel-go="0">Vértice</button>
+                    <button type="button" data-reel-go="1">Casa Canela</button>
+                    <button type="button" data-reel-go="2">Albamar</button>
+                    <button type="button" data-reel-go="3">Norvia</button>
+                    <button type="button" data-reel-go="4">La Plancha</button>
+                    <button type="button" data-reel-go="5">Villa Marea</button>
+                    <button type="button" data-reel-go="6">Laurel</button>
+                    <button type="button" data-reel-go="7">Monoform</button>
+                </div>
+
+                <div class="work-stage">
+                    <a class="reel-card" href="https://jeffrymesonm.github.io/templates/viewer.html?t=vertice" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><span class="reel-card-inner"><img src="assets/templates/vertice.webp" alt="" width="1200" height="750" loading="lazy" decoding="async"></span></a>
+                    <a class="reel-card" href="https://jeffrymesonm.github.io/templates/viewer.html?t=casa-canela" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><span class="reel-card-inner"><img src="assets/templates/casa-canela.webp" alt="" width="1200" height="750" loading="lazy" decoding="async"></span></a>
+                    <a class="reel-card" href="https://jeffrymesonm.github.io/templates/viewer.html?t=albamar" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><span class="reel-card-inner"><img src="assets/templates/albamar.webp" alt="" width="1200" height="750" loading="lazy" decoding="async"></span></a>
+                    <a class="reel-card" href="https://jeffrymesonm.github.io/templates/viewer.html?t=norvia" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><span class="reel-card-inner"><img src="assets/templates/norvia.webp" alt="" width="1200" height="750" loading="lazy" decoding="async"></span></a>
+                    <a class="reel-card" href="https://jeffrymesonm.github.io/templates/viewer.html?t=la-plancha" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><span class="reel-card-inner"><img src="assets/templates/la-plancha.webp" alt="" width="1200" height="750" loading="lazy" decoding="async"></span></a>
+                    <a class="reel-card" href="https://jeffrymesonm.github.io/templates/viewer.html?t=villa-marea" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><span class="reel-card-inner"><img src="assets/templates/villa-marea.webp" alt="" width="1200" height="750" loading="lazy" decoding="async"></span></a>
+                    <a class="reel-card" href="https://jeffrymesonm.github.io/templates/viewer.html?t=laurel" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><span class="reel-card-inner"><img src="assets/templates/laurel.webp" alt="" width="1200" height="750" loading="lazy" decoding="async"></span></a>
+                    <a class="reel-card" href="https://jeffrymesonm.github.io/templates/viewer.html?t=monoform" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><span class="reel-card-inner"><img src="assets/templates/monoform.webp" alt="" width="1200" height="750" loading="lazy" decoding="async"></span></a>
+                </div>
+
+                <div class="work-info">
+                    <div class="work-meta is-active">
+                        <p class="work-count">01 / 08</p>
+                        <h3 class="work-name">Vértice</h3>
+                        <ul class="tags"><li data-i18n="tpl_ind_vertice">Constructora y remodelaciones</li><li>2026</li></ul>
+                        <a class="btn btn-primary" href="https://jeffrymesonm.github.io/templates/viewer.html?t=vertice" target="_blank" rel="noopener"><span data-i18n="work_view">Ver en vivo</span> <i data-lucide="arrow-up-right"></i></a>
+                    </div>
+                    <div class="work-meta">
+                        <p class="work-count">02 / 08</p>
+                        <h3 class="work-name">Casa Canela</h3>
+                        <ul class="tags"><li data-i18n="tpl_ind_casacanela">Cafetería y restaurante</li><li>2026</li></ul>
+                        <a class="btn btn-primary" href="https://jeffrymesonm.github.io/templates/viewer.html?t=casa-canela" target="_blank" rel="noopener"><span data-i18n="work_view">Ver en vivo</span> <i data-lucide="arrow-up-right"></i></a>
+                    </div>
+                    <div class="work-meta">
+                        <p class="work-count">03 / 08</p>
+                        <h3 class="work-name">Albamar</h3>
+                        <ul class="tags"><li data-i18n="tpl_ind_albamar">Inmobiliaria de lujo</li><li>2026</li></ul>
+                        <a class="btn btn-primary" href="https://jeffrymesonm.github.io/templates/viewer.html?t=albamar" target="_blank" rel="noopener"><span data-i18n="work_view">Ver en vivo</span> <i data-lucide="arrow-up-right"></i></a>
+                    </div>
+                    <div class="work-meta">
+                        <p class="work-count">04 / 08</p>
+                        <h3 class="work-name">Norvia</h3>
+                        <ul class="tags"><li data-i18n="tpl_ind_norvia">Transporte privado y traslados</li><li>2026</li></ul>
+                        <a class="btn btn-primary" href="https://jeffrymesonm.github.io/templates/viewer.html?t=norvia" target="_blank" rel="noopener"><span data-i18n="work_view">Ver en vivo</span> <i data-lucide="arrow-up-right"></i></a>
+                    </div>
+                    <div class="work-meta">
+                        <p class="work-count">05 / 08</p>
+                        <h3 class="work-name">La Plancha</h3>
+                        <ul class="tags"><li data-i18n="tpl_ind_laplancha">Restaurante y comida rápida</li><li>2026</li></ul>
+                        <a class="btn btn-primary" href="https://jeffrymesonm.github.io/templates/viewer.html?t=la-plancha" target="_blank" rel="noopener"><span data-i18n="work_view">Ver en vivo</span> <i data-lucide="arrow-up-right"></i></a>
+                    </div>
+                    <div class="work-meta">
+                        <p class="work-count">06 / 08</p>
+                        <h3 class="work-name">Villa Marea</h3>
+                        <ul class="tags"><li data-i18n="tpl_ind_villamarea">Hotel boutique y alquiler vacacional</li><li>2026</li></ul>
+                        <a class="btn btn-primary" href="https://jeffrymesonm.github.io/templates/viewer.html?t=villa-marea" target="_blank" rel="noopener"><span data-i18n="work_view">Ver en vivo</span> <i data-lucide="arrow-up-right"></i></a>
+                    </div>
+                    <div class="work-meta">
+                        <p class="work-count">07 / 08</p>
+                        <h3 class="work-name">Laurel</h3>
+                        <ul class="tags"><li data-i18n="tpl_ind_laurel">Paisajismo y servicios para el hogar</li><li>2026</li></ul>
+                        <a class="btn btn-primary" href="https://jeffrymesonm.github.io/templates/viewer.html?t=laurel" target="_blank" rel="noopener"><span data-i18n="work_view">Ver en vivo</span> <i data-lucide="arrow-up-right"></i></a>
+                    </div>
+                    <div class="work-meta">
+                        <p class="work-count">08 / 08</p>
+                        <h3 class="work-name">Monoform</h3>
+                        <ul class="tags"><li data-i18n="tpl_ind_monoform">Producto y tienda online</li><li>2026</li></ul>
+                        <a class="btn btn-primary" href="https://jeffrymesonm.github.io/templates/viewer.html?t=monoform" target="_blank" rel="noopener"><span data-i18n="work_view">Ver en vivo</span> <i data-lucide="arrow-up-right"></i></a>
                     </div>
                 </div>
 
-                <div class="hero-form-wrapper" id="hero-form">
+                <div class="work-progress" aria-hidden="true"><span></span></div>
+            </div>
+        </section>
+
+        <!-- 4. VER TEMPLATES (enlace a la galería completa) -->
+        <section class="section templates" id="templates">
+            <div class="container templates-grid">
+                <div class="templates-copy" data-reveal>
+                    <p class="eyebrow">Templates</p>
+                    <h2 class="display" data-i18n="tpl_title" data-i18n-html>Más de 60 plantillas <em>listas para tu negocio</em></h2>
+                    <p class="lead" data-i18n="tpl_sub">Elige un diseño de nuestra galería, lo adaptamos a tu marca y lo publicamos en días.</p>
+                    <ul class="templates-facts">
+                        <li><strong>60+</strong><span data-i18n="tpl_fact1">plantillas</span></li>
+                        <li><strong>10+</strong><span data-i18n="tpl_fact2">sectores</span></li>
+                        <li><strong>100%</strong><span data-i18n="tpl_fact3">adaptables a tu marca</span></li>
+                    </ul>
+                    <div class="templates-actions">
+                        <a class="btn btn-primary btn-lg" href="https://jeffrymesonm.github.io/templates/" target="_blank" rel="noopener">
+                            <span data-i18n="tpl_cta">Ver templates</span>
+                            <i data-lucide="arrow-up-right"></i>
+                        </a>
+                        <a class="btn btn-ghost btn-lg" href="#hero-form" data-i18n="tpl_cta2">Cotizar con una plantilla</a>
+                    </div>
+                </div>
+
+                <a class="templates-stage" href="https://jeffrymesonm.github.io/templates/" target="_blank" rel="noopener" data-stage data-reveal aria-label="Ver la galería de templates">
+                    <span class="stage-desktop">
+                        <img src="assets/templates/vertice.webp" data-name="Vértice" alt="" width="1200" height="750" loading="lazy" decoding="async">
+                        <img src="assets/templates/casa-canela.webp" data-name="Casa Canela" alt="" width="1200" height="750" loading="lazy" decoding="async">
+                        <img src="assets/templates/albamar.webp" data-name="Albamar" alt="" width="1200" height="750" loading="lazy" decoding="async">
+                        <img src="assets/templates/norvia.webp" data-name="Norvia" alt="" width="1200" height="750" loading="lazy" decoding="async">
+                        <img src="assets/templates/la-plancha.webp" data-name="La Plancha" alt="" width="1200" height="750" loading="lazy" decoding="async">
+                        <img src="assets/templates/villa-marea.webp" data-name="Villa Marea" alt="" width="1200" height="750" loading="lazy" decoding="async">
+                        <img src="assets/templates/laurel.webp" data-name="Laurel" alt="" width="1200" height="750" loading="lazy" decoding="async">
+                        <img src="assets/templates/monoform.webp" data-name="Monoform" alt="" width="1200" height="750" loading="lazy" decoding="async">
+                    </span>
+                    <span class="stage-phone">
+                        <img src="assets/templates/vertice-mobile.webp" alt="" width="600" height="1298" loading="lazy" decoding="async">
+                        <img src="assets/templates/casa-canela-mobile.webp" alt="" width="600" height="1298" loading="lazy" decoding="async">
+                        <img src="assets/templates/albamar-mobile.webp" alt="" width="600" height="1298" loading="lazy" decoding="async">
+                        <img src="assets/templates/norvia-mobile.webp" alt="" width="600" height="1298" loading="lazy" decoding="async">
+                        <img src="assets/templates/la-plancha-mobile.webp" alt="" width="600" height="1298" loading="lazy" decoding="async">
+                        <img src="assets/templates/villa-marea-mobile.webp" alt="" width="600" height="1298" loading="lazy" decoding="async">
+                        <img src="assets/templates/laurel-mobile.webp" alt="" width="600" height="1298" loading="lazy" decoding="async">
+                        <img src="assets/templates/monoform-mobile.webp" alt="" width="600" height="1298" loading="lazy" decoding="async">
+                    </span>
+                    <span class="stage-label"><span class="stage-dot" aria-hidden="true"></span><span data-stage-label>Vértice</span></span>
+                </a>
+            </div>
+
+            <!-- Cinta de portadas (decorativa) -->
+            <div class="marquee" aria-hidden="true">
+                <div class="marquee-row">
+                    <div class="marquee-track">
+                        <img src="assets/templates/thumbs/photography-studio.webp" alt="" width="560" height="350" loading="lazy" decoding="async">
+                        <img src="assets/templates/thumbs/organic-store.webp" alt="" width="560" height="350" loading="lazy" decoding="async">
+                        <img src="assets/templates/thumbs/watch-maison.webp" alt="" width="560" height="350" loading="lazy" decoding="async">
+                        <img src="assets/templates/thumbs/creative-portfolio.webp" alt="" width="560" height="350" loading="lazy" decoding="async">
+                        <img src="assets/templates/thumbs/day-spa.webp" alt="" width="560" height="350" loading="lazy" decoding="async">
+                        <img src="assets/templates/thumbs/solar-installer.webp" alt="" width="560" height="350" loading="lazy" decoding="async">
+                        <img src="assets/templates/thumbs/clothing-brand.webp" alt="" width="560" height="350" loading="lazy" decoding="async">
+                        <img src="assets/templates/thumbs/medical-clinic.webp" alt="" width="560" height="350" loading="lazy" decoding="async">
+                        <img src="assets/templates/thumbs/real-estate-broker.webp" alt="" width="560" height="350" loading="lazy" decoding="async">
+                        <img src="assets/templates/thumbs/ai-company.webp" alt="" width="560" height="350" loading="lazy" decoding="async">
+                        <img src="assets/templates/thumbs/photography-studio.webp" alt="" width="560" height="350" loading="lazy" decoding="async">
+                        <img src="assets/templates/thumbs/organic-store.webp" alt="" width="560" height="350" loading="lazy" decoding="async">
+                        <img src="assets/templates/thumbs/watch-maison.webp" alt="" width="560" height="350" loading="lazy" decoding="async">
+                        <img src="assets/templates/thumbs/creative-portfolio.webp" alt="" width="560" height="350" loading="lazy" decoding="async">
+                        <img src="assets/templates/thumbs/day-spa.webp" alt="" width="560" height="350" loading="lazy" decoding="async">
+                        <img src="assets/templates/thumbs/solar-installer.webp" alt="" width="560" height="350" loading="lazy" decoding="async">
+                        <img src="assets/templates/thumbs/clothing-brand.webp" alt="" width="560" height="350" loading="lazy" decoding="async">
+                        <img src="assets/templates/thumbs/medical-clinic.webp" alt="" width="560" height="350" loading="lazy" decoding="async">
+                        <img src="assets/templates/thumbs/real-estate-broker.webp" alt="" width="560" height="350" loading="lazy" decoding="async">
+                        <img src="assets/templates/thumbs/ai-company.webp" alt="" width="560" height="350" loading="lazy" decoding="async">
+                    </div>
+                </div>
+                <div class="marquee-row marquee-reverse">
+                    <div class="marquee-track">
+                        <img src="assets/templates/thumbs/brunch-cafe.webp" alt="" width="560" height="350" loading="lazy" decoding="async">
+                        <img src="assets/templates/thumbs/sports-car-brand.webp" alt="" width="560" height="350" loading="lazy" decoding="async">
+                        <img src="assets/templates/thumbs/racing-driver.webp" alt="" width="560" height="350" loading="lazy" decoding="async">
+                        <img src="assets/templates/thumbs/wellness-center.webp" alt="" width="560" height="350" loading="lazy" decoding="async">
+                        <img src="assets/templates/thumbs/hvac-management.webp" alt="" width="560" height="350" loading="lazy" decoding="async">
+                        <img src="assets/templates/thumbs/supplements-brand.webp" alt="" width="560" height="350" loading="lazy" decoding="async">
+                        <img src="assets/templates/thumbs/web-agency.webp" alt="" width="560" height="350" loading="lazy" decoding="async">
+                        <img src="assets/templates/thumbs/roofing-contractor.webp" alt="" width="560" height="350" loading="lazy" decoding="async">
+                        <img src="assets/templates/thumbs/craft-soda-brand.webp" alt="" width="560" height="350" loading="lazy" decoding="async">
+                        <img src="assets/templates/thumbs/pro-athlete.webp" alt="" width="560" height="350" loading="lazy" decoding="async">
+                        <img src="assets/templates/thumbs/brunch-cafe.webp" alt="" width="560" height="350" loading="lazy" decoding="async">
+                        <img src="assets/templates/thumbs/sports-car-brand.webp" alt="" width="560" height="350" loading="lazy" decoding="async">
+                        <img src="assets/templates/thumbs/racing-driver.webp" alt="" width="560" height="350" loading="lazy" decoding="async">
+                        <img src="assets/templates/thumbs/wellness-center.webp" alt="" width="560" height="350" loading="lazy" decoding="async">
+                        <img src="assets/templates/thumbs/hvac-management.webp" alt="" width="560" height="350" loading="lazy" decoding="async">
+                        <img src="assets/templates/thumbs/supplements-brand.webp" alt="" width="560" height="350" loading="lazy" decoding="async">
+                        <img src="assets/templates/thumbs/web-agency.webp" alt="" width="560" height="350" loading="lazy" decoding="async">
+                        <img src="assets/templates/thumbs/roofing-contractor.webp" alt="" width="560" height="350" loading="lazy" decoding="async">
+                        <img src="assets/templates/thumbs/craft-soda-brand.webp" alt="" width="560" height="350" loading="lazy" decoding="async">
+                        <img src="assets/templates/thumbs/pro-athlete.webp" alt="" width="560" height="350" loading="lazy" decoding="async">
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 5. PRUEBA SOCIAL: métricas + sitios de clientes en producción -->
+        <section class="section proof" id="testimonials">
+            <div class="container">
+                <!-- Barra de métricas (REEMPLAZA los valores por tus números reales) -->
+                <div class="stats-bar" data-reveal>
+                    <div class="stat-item">
+                        <span class="stat-num" data-i18n="stat1_num">24h</span>
+                        <span class="stat-label" data-i18n="stat1_label">Tiempo de respuesta</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-num" data-i18n="stat2_num">100%</span>
+                        <span class="stat-label" data-i18n="stat2_label">Diseño a medida</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-num" data-i18n="stat3_num">3</span>
+                        <span class="stat-label" data-i18n="stat3_label">Idiomas disponibles</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-num" data-i18n="stat4_num">7 días</span>
+                        <span class="stat-label" data-i18n="stat4_label">Entrega promedio</span>
+                    </div>
+                </div>
+
+                <div class="clients" data-reveal>
+                    <p class="eyebrow" data-i18n="clients_title">Sitios de clientes en producción</p>
+                    <ul class="client-list">
+                        <li><a href="https://bachataescape.com" target="_blank" rel="noopener">
+                            <span class="client-name">Bachata Escape</span>
+                            <span class="client-type" data-i18n="client_type_site">Sitio web</span>
+                            <i data-lucide="arrow-up-right"></i>
+                        </a></li>
+                        <li><a href="https://salsabachatacabarete.com" target="_blank" rel="noopener">
+                            <span class="client-name">Salsa Bachata Cabarete</span>
+                            <span class="client-type" data-i18n="client_type_site">Sitio web</span>
+                            <i data-lucide="arrow-up-right"></i>
+                        </a></li>
+                        <li><a href="https://murraypv.shop" target="_blank" rel="noopener">
+                            <span class="client-name">MurrayPV</span>
+                            <span class="client-type" data-i18n="port_murraypv_badge">Sistema SaaS en producción</span>
+                            <i data-lucide="arrow-up-right"></i>
+                        </a></li>
+                        <li><a href="https://agendaterd.com" target="_blank" rel="noopener">
+                            <span class="client-name">AgéndateRD</span>
+                            <span class="client-type" data-i18n="port_agendaterd_badge">Sistema SaaS en producción</span>
+                            <i data-lucide="arrow-up-right"></i>
+                        </a></li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- 6. SOBRE NOSOTROS -->
+        <section class="section" id="about">
+            <div class="container">
+                <header class="section-head" data-reveal>
+                    <p class="eyebrow" data-i18n="nav_about">Nosotros</p>
+                    <h2 class="display" data-i18n="about_title">Sobre Nosotros</h2>
+                    <p class="lead" data-i18n="about_sub">El equipo detrás de cada proyecto que entregamos.</p>
+                </header>
+
+                <div class="team-grid">
+                    <article class="team-card" data-reveal>
+                        <div class="team-photo"><img src="assets/team1.jpg" alt="Nadine, administradora" width="800" height="1200" loading="lazy" decoding="async"></div>
+                        <div class="team-body">
+                            <h3 data-i18n="team1_name">Nadine</h3>
+                            <span class="team-role" data-i18n="team1_role">Administradora</span>
+                            <p data-i18n="team1_desc">Coordina cada proyecto de principio a fin: plazos, entregables y comunicación clara. Tu punto de contacto para que todo fluya sin complicaciones.</p>
+                        </div>
+                    </article>
+                    <article class="team-card" data-reveal>
+                        <div class="team-photo"><img src="assets/team2.jpg" alt="Fraimy, relaciones públicas" width="800" height="1200" loading="lazy" decoding="async"></div>
+                        <div class="team-body">
+                            <h3 data-i18n="team2_name">Fraimy</h3>
+                            <span class="team-role" data-i18n="team2_role">Relaciones Públicas</span>
+                            <p data-i18n="team2_desc">Entiende lo que tu negocio necesita y lo traduce en una estrategia digital. Cuida la relación con cada cliente para que te sientas acompañado en todo el proceso.</p>
+                        </div>
+                    </article>
+                    <article class="team-card" data-reveal>
+                        <div class="team-photo"><img src="assets/team3.png" alt="Jeffry, programador" width="1024" height="1536" loading="lazy" decoding="async"></div>
+                        <div class="team-body">
+                            <h3 data-i18n="team3_name">Jeffry</h3>
+                            <span class="team-role" data-i18n="team3_role">Programador</span>
+                            <p data-i18n="team3_desc">Convierte el diseño en un sitio rápido, seguro y optimizado. Se encarga del desarrollo, el rendimiento y de que tu web cargue impecable en cualquier dispositivo.</p>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- 7. PROCESO -->
+        <section class="section process" id="process">
+            <div class="container">
+                <header class="section-head" data-reveal>
+                    <p class="eyebrow" data-i18n="process_eyebrow">Proceso</p>
+                    <h2 class="display" data-i18n="process_title">Nuestro Proceso</h2>
+                    <p class="lead" data-i18n="process_sub">Fácil, rápido y enfocado en lanzamiento.</p>
+                </header>
+
+                <ol class="process-steps">
+                    <li class="step" data-reveal>
+                        <span class="step-num">01</span>
+                        <h3 data-i18n="process_design_t">Diseño</h3>
+                        <p data-i18n="process_design_d">Definimos la estrategia y el estilo visual perfecto.</p>
+                    </li>
+                    <li class="step" data-reveal>
+                        <span class="step-num">02</span>
+                        <h3 data-i18n="process_dev_t">Desarrollo</h3>
+                        <p data-i18n="process_dev_d">Programamos y optimizamos tu sitio para resultados.</p>
+                    </li>
+                    <li class="step" data-reveal>
+                        <span class="step-num">03</span>
+                        <h3 data-i18n="process_launch_t">Lanzamiento</h3>
+                        <p data-i18n="process_launch_d">Publicación inmediata y soporte garantizado.</p>
+                    </li>
+                </ol>
+            </div>
+        </section>
+
+        <!-- 8. PRECIOS -->
+        <section class="section pricing" id="pricing">
+            <div class="container">
+                <header class="section-head" data-reveal>
+                    <p class="eyebrow" data-i18n="nav_pricing">Precios</p>
+                    <h2 class="display" data-i18n="pricing_title">Inversión Clara</h2>
+                    <p class="lead" data-i18n="pricing_sub">Precios transparentes para todos los niveles.</p>
+                    <span class="currency-note"><i data-lucide="info"></i> <span data-i18n="pricing_currency">Todos los precios están en dólares (USD)</span></span>
+                </header>
+
+                <div class="pricing-grid">
+                    <div class="pricing-card" data-reveal>
+                        <div class="tier">Starter</div>
+                        <div class="price"><span class="price-prefix" data-i18n="price_from">Desde</span> <span>$100</span></div>
+                        <p class="price-desc" data-i18n="starter_desc">Perfecto para validar tu idea o tener presencia rápida.</p>
+                        <ul class="features">
+                            <li><i data-lucide="check"></i> <span data-i18n="starter_f1">1 Página (Landing/Portfolio)</span></li>
+                            <li><i data-lucide="check"></i> <span data-i18n="starter_f2">Diseño optimizado</span></li>
+                            <li><i data-lucide="check"></i> <span data-i18n="starter_f3">Formulario de contacto</span></li>
+                        </ul>
+                    </div>
+
+                    <div class="pricing-card featured" data-reveal>
+                        <div class="popular-badge" data-i18n="popular_badge">Recomendado</div>
+                        <div class="tier">Business</div>
+                        <div class="price"><span>$300</span>-$600</div>
+                        <p class="price-desc" data-i18n="business_desc">Ideal para negocios locales que necesitan captar clientes.</p>
+                        <ul class="features">
+                            <li><i data-lucide="check"></i> <span data-i18n="business_f1">Multi-página o Landing Pro</span></li>
+                            <li><i data-lucide="check"></i> <span data-i18n="business_f2">SEO Básico incluido</span></li>
+                            <li><i data-lucide="check"></i> <span data-i18n="business_f3">Integración WhatsApp/Reservas</span></li>
+                        </ul>
+                    </div>
+
+                    <div class="pricing-card" data-reveal>
+                        <div class="tier">Pro</div>
+                        <div class="price"><span class="price-prefix" data-i18n="price_from">Desde</span> <span>$800</span>+</div>
+                        <p class="price-desc" data-i18n="pro_desc">Soluciones avanzadas para marcas y tiendas que ya venden.</p>
+                        <ul class="features">
+                            <li><i data-lucide="check"></i> <span data-i18n="pro_f1">E-commerce o a medida</span></li>
+                            <li><i data-lucide="check"></i> <span data-i18n="pro_f2">Diseño 100% personalizado</span></li>
+                            <li><i data-lucide="check"></i> <span data-i18n="pro_f3">Funciones avanzadas</span></li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="maintenance-box" data-reveal>
+                    <i data-lucide="settings"></i>
+                    <div>
+                        <strong data-i18n="maintenance_strong">Mantenimiento Mensual (Opcional): $20 - $100 USD</strong>
+                        <p data-i18n="maintenance_desc">Nos encargamos de que tu sitio siempre esté rápido, seguro y actualizado.</p>
+                    </div>
+                </div>
+
+                <!-- Garantías / reversión de riesgo -->
+                <div class="guarantee-strip">
+                    <div class="guarantee-item">
+                        <i data-lucide="shield-check"></i>
+                        <span data-i18n="guarantee_1">Garantía de satisfacción</span>
+                    </div>
+                    <div class="guarantee-item">
+                        <i data-lucide="repeat"></i>
+                        <span data-i18n="guarantee_2">Revisiones incluidas</span>
+                    </div>
+                    <div class="guarantee-item">
+                        <i data-lucide="unlock"></i>
+                        <span data-i18n="guarantee_3">El sitio queda 100% tuyo</span>
+                    </div>
+                    <div class="guarantee-item">
+                        <i data-lucide="x-circle"></i>
+                        <span data-i18n="guarantee_4">Sin permanencia obligatoria</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 9. FAQ -->
+        <section class="section faq" id="faq">
+            <div class="container faq-layout">
+                <header class="section-head faq-head" data-reveal>
+                    <p class="eyebrow" data-i18n="nav_faq">FAQ</p>
+                    <h2 class="display" data-i18n="faq_title">Preguntas Frecuentes</h2>
+                    <p class="lead" data-i18n="faq_sub">Resolvemos las dudas más comunes antes de empezar.</p>
+                </header>
+
+                <div class="faq-list">
+                    <div class="faq-item">
+                        <button type="button" class="faq-question" aria-expanded="false">
+                            <span data-i18n="faq_q1">¿Cuánto tarda mi sitio web?</span>
+                            <i data-lucide="plus" class="faq-icon"></i>
+                        </button>
+                        <div class="faq-answer">
+                            <p data-i18n="faq_a1">Una landing simple suele estar lista en 3 a 7 días. Proyectos más grandes (multipágina o e-commerce) toman de 2 a 4 semanas, según el alcance. Te damos una fecha estimada al inicio.</p>
+                        </div>
+                    </div>
+                    <div class="faq-item">
+                        <button type="button" class="faq-question" aria-expanded="false">
+                            <span data-i18n="faq_q2">¿Cómo es el proceso de pago?</span>
+                            <i data-lucide="plus" class="faq-icon"></i>
+                        </button>
+                        <div class="faq-answer">
+                            <p data-i18n="faq_a2">Trabajamos con un 50% al inicio para arrancar y el 50% restante al entregar, antes de publicar. Sin sorpresas: el precio que acordamos es el que pagas.</p>
+                        </div>
+                    </div>
+                    <div class="faq-item">
+                        <button type="button" class="faq-question" aria-expanded="false">
+                            <span data-i18n="faq_q3">¿El dominio y el hosting están incluidos?</span>
+                            <i data-lucide="plus" class="faq-icon"></i>
+                        </button>
+                        <div class="faq-answer">
+                            <p data-i18n="faq_a3">Te asesoramos y configuramos todo. El costo del dominio y el hosting depende del proveedor, pero te guiamos para elegir la opción más económica y lo dejamos funcionando.</p>
+                        </div>
+                    </div>
+                    <div class="faq-item">
+                        <button type="button" class="faq-question" aria-expanded="false">
+                            <span data-i18n="faq_q4">¿El sitio queda a mi nombre?</span>
+                            <i data-lucide="plus" class="faq-icon"></i>
+                        </button>
+                        <div class="faq-answer">
+                            <p data-i18n="faq_a4">Sí. Al finalizar, el sitio, el dominio y todas las cuentas quedan 100% a tu nombre. Tú eres el dueño total de tu proyecto.</p>
+                        </div>
+                    </div>
+                    <div class="faq-item">
+                        <button type="button" class="faq-question" aria-expanded="false">
+                            <span data-i18n="faq_q5">¿Cuántas revisiones incluye?</span>
+                            <i data-lucide="plus" class="faq-icon"></i>
+                        </button>
+                        <div class="faq-answer">
+                            <p data-i18n="faq_a5">Incluimos rondas de revisión para ajustar el diseño hasta que estés conforme. Queremos que ames tu sitio, no solo que lo aceptes.</p>
+                        </div>
+                    </div>
+                    <div class="faq-item">
+                        <button type="button" class="faq-question" aria-expanded="false">
+                            <span data-i18n="faq_q6">¿Qué pasa después de lanzar?</span>
+                            <i data-lucide="plus" class="faq-icon"></i>
+                        </button>
+                        <div class="faq-answer">
+                            <p data-i18n="faq_a6">Te damos soporte tras el lanzamiento y, si quieres, un plan de mantenimiento mensual opcional para mantener tu sitio rápido, seguro y actualizado.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 10. CONTACTO: formulario de cotización en 2 pasos bajo un foco de luz -->
+        <section class="contact zone-dark" id="contact">
+            <div class="spotlight" aria-hidden="true"></div>
+            <div class="container contact-grid">
+                <div class="contact-copy" data-reveal>
+                    <p class="eyebrow" data-i18n="contact_eyebrow">Contacto</p>
+                    <h2 class="display" data-i18n="cta_title">¿Listo para subir de nivel?</h2>
+                    <p class="lead" data-i18n="cta_sub">No pierdas más clientes por no tener un sitio web profesional.</p>
+
+                    <ul class="trust-list">
+                        <li><i data-lucide="smartphone"></i> <span data-i18n="trust_responsive">Diseño Responsive</span></li>
+                        <li><i data-lucide="zap"></i> <span data-i18n="trust_fast">Entrega Rápida</span></li>
+                        <li><i data-lucide="headphones"></i> <span data-i18n="trust_support">Soporte Incluido</span></li>
+                        <li><i data-lucide="trending-up"></i> <span data-i18n="trust_business">Enfoque en Negocio</span></li>
+                    </ul>
+
+                    <div class="contact-direct">
+                        <a href="#" id="ctaWhatsapp" class="btn btn-ghost" target="_blank" rel="noopener">
+                            <i data-lucide="message-circle"></i>
+                            <span data-i18n="cta_whatsapp">Escríbenos por WhatsApp</span>
+                        </a>
+                        <a href="#" id="contactEmail" class="contact-email">hola@northcreativelabs.com</a>
+                    </div>
+                    <p class="micro-trust"><i data-lucide="shield-check"></i> <span data-i18n="hero_microtrust">Proceso simple. Implementación rápida.</span></p>
+                    <p class="cta-urgency"><i data-lucide="zap"></i> <span data-i18n="cta_urgency">Cupos limitados cada mes para garantizar calidad.</span></p>
+                </div>
+
+                <div class="hero-form-wrapper" id="hero-form" data-reveal>
                     <div class="form-card">
                         <div class="form-progress" id="formProgress">
                             <span class="progress-label" id="progressLabel" data-i18n="progress_step1">Paso 1 de 2</span>
@@ -370,406 +957,15 @@
                 </div>
             </div>
         </section>
-
-        <!-- 3. SERVICIOS -->
-        <section class="section" id="services">
-            <div class="container section-container">
-                <div class="section-header">
-                    <h2 data-i18n="services_title">Soluciones Simples</h2>
-                    <p data-i18n="services_sub">Diseñamos herramientas digitales sin rodeos.</p>
-                </div>
-
-                <div class="services-grid">
-                    <div class="service-card">
-                        <div class="service-icon"><i data-lucide="layout"></i></div>
-                        <h4 data-i18n="svc_landing_t">Landing Pages</h4>
-                        <p data-i18n="svc_landing_d">Páginas de un solo objetivo, perfectas para captar clientes.</p>
-                    </div>
-                    <div class="service-card">
-                        <div class="service-icon"><i data-lucide="user-circle"></i></div>
-                        <h4 data-i18n="svc_portfolio_t">Portafolios Personales</h4>
-                        <p data-i18n="svc_portfolio_d">Destaca tu trabajo como freelancer con un diseño premium.</p>
-                    </div>
-                    <div class="service-card">
-                        <div class="service-icon"><i data-lucide="building-2"></i></div>
-                        <h4 data-i18n="svc_business_t">Sitios de Negocios</h4>
-                        <p data-i18n="svc_business_d">Presencia oficial para tu restaurante, salón o consultorio.</p>
-                    </div>
-                    <div class="service-card">
-                        <div class="service-icon"><i data-lucide="briefcase"></i></div>
-                        <h4 data-i18n="svc_service_t">Páginas de Servicios</h4>
-                        <p data-i18n="svc_service_d">Explica lo que haces y atrae solicitudes directas.</p>
-                    </div>
-                    <div class="service-card">
-                        <div class="service-icon"><i data-lucide="shopping-bag"></i></div>
-                        <h4 data-i18n="svc_store_t">Tiendas Online</h4>
-                        <p data-i18n="svc_store_d">Catálogos y tiendas básicas para empezar a vender ya.</p>
-                    </div>
-                    <div class="service-card">
-                        <div class="service-icon"><i data-lucide="calendar"></i></div>
-                        <h4 data-i18n="svc_booking_t">Sistemas de Reserva</h4>
-                        <p data-i18n="svc_booking_d">Agendamiento de citas integrado fácil de usar.</p>
-                    </div>
-                    <div class="service-card">
-                        <div class="service-icon"><i data-lucide="search"></i></div>
-                        <h4 data-i18n="svc_seo_t">Posicionamiento SEO</h4>
-                        <p data-i18n="svc_seo_d">Aparece en Google y haz que más clientes te encuentren.</p>
-                    </div>
-                    <div class="service-card">
-                        <div class="service-icon"><i data-lucide="wrench"></i></div>
-                        <h4 data-i18n="svc_admin_t">Administración y Mantenimiento</h4>
-                        <p data-i18n="svc_admin_d">¿Ya tienes web? La administramos y mantenemos siempre segura y actualizada.</p>
-                    </div>
-                    <div class="service-card">
-                        <div class="service-icon"><i data-lucide="gauge"></i></div>
-                        <h4 data-i18n="svc_optimization_t">Optimización</h4>
-                        <p data-i18n="svc_optimization_d">Mejoramos la velocidad y el rendimiento de tu sitio existente.</p>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- 4. PORTFOLIO -->
-        <section class="section alt-bg" id="portfolio">
-            <div class="container section-container">
-                <div class="section-header">
-                    <h2 data-i18n="portfolio_title">Calidad de Agencia</h2>
-                    <p data-i18n="portfolio_sub">La estética premium que mereces, sin pagar de más.</p>
-                </div>
-
-                <div class="portfolio-grid">
-                    <a class="portfolio-item" href="https://bachataescape.com" target="_blank" rel="noopener">
-                        <img src="assets/portfolio_bachataescape.jpg" alt="Bachata Escape" loading="lazy">
-                        <div class="portfolio-overlay">
-                            <span data-i18n="port_bachataescape">Bachata Escape</span>
-                            <i data-lucide="external-link"></i>
-                        </div>
-                    </a>
-                    <a class="portfolio-item" href="https://salsabachatacabarete.com" target="_blank" rel="noopener">
-                        <img src="assets/portfolio_salsabachatacabarete.jpg" alt="Salsa Bachata Cabarete" loading="lazy">
-                        <div class="portfolio-overlay">
-                            <span data-i18n="port_salsabachatacabarete">Salsa Bachata Cabarete</span>
-                            <i data-lucide="external-link"></i>
-                        </div>
-                    </a>
-                    <a class="portfolio-item" href="https://murraypv.shop" target="_blank" rel="noopener">
-                        <span class="portfolio-badge" data-i18n="port_murraypv_badge">Sistema SaaS en producción</span>
-                        <img src="assets/portfolio_murraypv.jpg" alt="MurrayPV" loading="lazy">
-                        <div class="portfolio-overlay">
-                            <span data-i18n="port_murraypv">MurrayPV — Plataforma SaaS</span>
-                            <i data-lucide="external-link"></i>
-                        </div>
-                    </a>
-                    <a class="portfolio-item" href="https://agendaterd.com" target="_blank" rel="noopener">
-                        <span class="portfolio-badge" data-i18n="port_agendaterd_badge">Sistema SaaS en producción</span>
-                        <img src="assets/portfolio_agendaterd.jpg" alt="AgéndateRD" loading="lazy">
-                        <div class="portfolio-overlay">
-                            <span data-i18n="port_agendaterd">AgéndateRD — Plataforma SaaS</span>
-                            <i data-lucide="external-link"></i>
-                        </div>
-                    </a>
-                </div>
-            </div>
-        </section>
-
-        <!-- 4.5 TESTIMONIOS / PRUEBA SOCIAL -->
-        <section class="section" id="testimonials">
-            <div class="container section-container">
-                <!-- Encabezado de testimonios oculto hasta tener reseñas reales de clientes
-                <div class="section-header">
-                    <h2 data-i18n="testimonials_title">Lo que dicen nuestros clientes</h2>
-                    <p data-i18n="testimonials_sub">Resultados reales de quienes confiaron en nosotros.</p>
-                </div>
-                -->
-
-                <!-- Barra de métricas (REEMPLAZA los valores por tus números reales) -->
-                <div class="stats-bar">
-                    <div class="stat-item">
-                        <span class="stat-num" data-i18n="stat1_num">24h</span>
-                        <span class="stat-label" data-i18n="stat1_label">Tiempo de respuesta</span>
-                    </div>
-                    <div class="stat-item">
-                        <span class="stat-num" data-i18n="stat2_num">100%</span>
-                        <span class="stat-label" data-i18n="stat2_label">Diseño a medida</span>
-                    </div>
-                    <div class="stat-item">
-                        <span class="stat-num" data-i18n="stat3_num">3</span>
-                        <span class="stat-label" data-i18n="stat3_label">Idiomas disponibles</span>
-                    </div>
-                    <div class="stat-item">
-                        <span class="stat-num" data-i18n="stat4_num">7 días</span>
-                        <span class="stat-label" data-i18n="stat4_label">Entrega promedio</span>
-                    </div>
-                </div>
-
-                <!-- Testimonios ocultos hasta tener reseñas reales de clientes
-                <div class="testimonials-grid">
-                    <div class="testimonial-card">
-                        <div class="stars" aria-label="5 de 5 estrellas">
-                            <i data-lucide="star"></i><i data-lucide="star"></i><i data-lucide="star"></i><i data-lucide="star"></i><i data-lucide="star"></i>
-                        </div>
-                        <p class="testimonial-quote" data-i18n="t1_quote">«[Escribe aquí el testimonio real de tu cliente. Qué problema tenía, cómo lo ayudaste y qué resultado obtuvo.]»</p>
-                        <div class="testimonial-author">
-                            <span class="author-name" data-i18n="t1_name">Nombre del cliente</span>
-                            <span class="author-role" data-i18n="t1_role">Negocio / Rubro</span>
-                        </div>
-                    </div>
-                    <div class="testimonial-card">
-                        <div class="stars" aria-label="5 de 5 estrellas">
-                            <i data-lucide="star"></i><i data-lucide="star"></i><i data-lucide="star"></i><i data-lucide="star"></i><i data-lucide="star"></i>
-                        </div>
-                        <p class="testimonial-quote" data-i18n="t2_quote">«[Escribe aquí el testimonio real de tu cliente. Sé específico: menciona cifras o mejoras concretas si las hubo.]»</p>
-                        <div class="testimonial-author">
-                            <span class="author-name" data-i18n="t2_name">Nombre del cliente</span>
-                            <span class="author-role" data-i18n="t2_role">Negocio / Rubro</span>
-                        </div>
-                    </div>
-                    <div class="testimonial-card">
-                        <div class="stars" aria-label="5 de 5 estrellas">
-                            <i data-lucide="star"></i><i data-lucide="star"></i><i data-lucide="star"></i><i data-lucide="star"></i><i data-lucide="star"></i>
-                        </div>
-                        <p class="testimonial-quote" data-i18n="t3_quote">«[Escribe aquí el testimonio real de tu cliente. Un comentario corto y honesto genera más confianza que uno largo.]»</p>
-                        <div class="testimonial-author">
-                            <span class="author-name" data-i18n="t3_name">Nombre del cliente</span>
-                            <span class="author-role" data-i18n="t3_role">Negocio / Rubro</span>
-                        </div>
-                    </div>
-                </div>
-                -->
-            </div>
-        </section>
-
-        <!-- 5.5 SOBRE NOSOTROS -->
-        <section class="section" id="about">
-            <div class="container section-container">
-                <div class="section-header">
-                    <h2 data-i18n="about_title">Sobre Nosotros</h2>
-                    <p data-i18n="about_sub">El equipo detrás de cada proyecto que entregamos.</p>
-                </div>
-
-                <div class="team-grid">
-                    <div class="team-card">
-                        <div class="team-avatar"><img src="assets/team1.jpg" alt="Administradora" loading="lazy"></div>
-                        <h4 data-i18n="team1_name">Nadine</h4>
-                        <span class="team-role" data-i18n="team1_role">Administradora</span>
-                        <p data-i18n="team1_desc">Coordina cada proyecto de principio a fin: plazos, entregables y comunicación clara. Tu punto de contacto para que todo fluya sin complicaciones.</p>
-                    </div>
-                    <div class="team-card">
-                        <div class="team-avatar"><img src="assets/team2.jpg" alt="Relaciones Públicas" loading="lazy"></div>
-                        <h4 data-i18n="team2_name">Fraimy</h4>
-                        <span class="team-role" data-i18n="team2_role">Relaciones Públicas</span>
-                        <p data-i18n="team2_desc">Entiende lo que tu negocio necesita y lo traduce en una estrategia digital. Cuida la relación con cada cliente para que te sientas acompañado en todo el proceso.</p>
-                    </div>
-                    <div class="team-card">
-                        <div class="team-avatar"><img src="assets/team3.png" alt="Programador" loading="lazy"></div>
-                        <h4 data-i18n="team3_name">Jeffry</h4>
-                        <span class="team-role" data-i18n="team3_role">Programador</span>
-                        <p data-i18n="team3_desc">Convierte el diseño en un sitio rápido, seguro y optimizado. Se encarga del desarrollo, el rendimiento y de que tu web cargue impecable en cualquier dispositivo.</p>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- 6. PROCESO (Antes de precios para empujar valor) -->
-        <section class="section" id="process">
-            <div class="container section-container">
-                <div class="section-header">
-                    <h2 data-i18n="process_title">Nuestro Proceso</h2>
-                    <p data-i18n="process_sub">Fácil, rápido y enfocado en lanzamiento.</p>
-                </div>
-
-                <div class="process-steps">
-                    <div class="step">
-                        <div class="step-num">01</div>
-                        <div class="step-content">
-                            <h4 data-i18n="process_design_t">Diseño</h4>
-                            <p data-i18n="process_design_d">Definimos la estrategia y el estilo visual perfecto.</p>
-                        </div>
-                    </div>
-                    <div class="step">
-                        <div class="step-num">02</div>
-                        <div class="step-content">
-                            <h4 data-i18n="process_dev_t">Desarrollo</h4>
-                            <p data-i18n="process_dev_d">Programamos y optimizamos tu sitio para resultados.</p>
-                        </div>
-                    </div>
-                    <div class="step">
-                        <div class="step-num">03</div>
-                        <div class="step-content">
-                            <h4 data-i18n="process_launch_t">Lanzamiento</h4>
-                            <p data-i18n="process_launch_d">Publicación inmediata y soporte garantizado.</p>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- 5. PRECIOS -->
-        <section class="section alt-bg" id="pricing">
-            <div class="container section-container">
-                <div class="section-header">
-                    <h2 data-i18n="pricing_title">Inversión Clara</h2>
-                    <p data-i18n="pricing_sub">Precios transparentes para todos los niveles.</p>
-                    <span class="currency-note"><i data-lucide="info"></i> <span data-i18n="pricing_currency">Todos los precios están en dólares (USD)</span></span>
-                </div>
-
-                <div class="pricing-grid">
-                    <div class="pricing-card">
-                        <div class="tier">Starter</div>
-                        <div class="price"><span class="price-prefix" data-i18n="price_from">Desde</span> <span>$100</span></div>
-                        <p class="price-desc" data-i18n="starter_desc">Perfecto para validar tu idea o tener presencia rápida.</p>
-                        <ul class="features">
-                            <li><i data-lucide="check"></i> <span data-i18n="starter_f1">1 Página (Landing/Portfolio)</span></li>
-                            <li><i data-lucide="check"></i> <span data-i18n="starter_f2">Diseño optimizado</span></li>
-                            <li><i data-lucide="check"></i> <span data-i18n="starter_f3">Formulario de contacto</span></li>
-                        </ul>
-                    </div>
-
-                    <div class="pricing-card featured">
-                        <div class="popular-badge" data-i18n="popular_badge">Recomendado</div>
-                        <div class="tier">Business</div>
-                        <div class="price"><span>$300</span>-$600</div>
-                        <p class="price-desc" data-i18n="business_desc">Ideal para negocios locales que necesitan captar clientes.</p>
-                        <ul class="features">
-                            <li><i data-lucide="check"></i> <span data-i18n="business_f1">Multi-página o Landing Pro</span></li>
-                            <li><i data-lucide="check"></i> <span data-i18n="business_f2">SEO Básico incluido</span></li>
-                            <li><i data-lucide="check"></i> <span data-i18n="business_f3">Integración WhatsApp/Reservas</span></li>
-                        </ul>
-                    </div>
-
-                    <div class="pricing-card">
-                        <div class="tier">Pro</div>
-                        <div class="price"><span class="price-prefix" data-i18n="price_from">Desde</span> <span>$800</span>+</div>
-                        <p class="price-desc" data-i18n="pro_desc">Soluciones avanzadas para marcas y tiendas que ya venden.</p>
-                        <ul class="features">
-                            <li><i data-lucide="check"></i> <span data-i18n="pro_f1">E-commerce o a medida</span></li>
-                            <li><i data-lucide="check"></i> <span data-i18n="pro_f2">Diseño 100% personalizado</span></li>
-                            <li><i data-lucide="check"></i> <span data-i18n="pro_f3">Funciones avanzadas</span></li>
-                        </ul>
-                    </div>
-                </div>
-
-                <div class="maintenance-box">
-                    <i data-lucide="settings"></i>
-                    <div>
-                        <strong data-i18n="maintenance_strong">Mantenimiento Mensual (Opcional): $20 - $100 USD</strong>
-                        <p data-i18n="maintenance_desc">Nos encargamos de que tu sitio siempre esté rápido, seguro y actualizado.</p>
-                    </div>
-                </div>
-
-                <!-- Garantías / reversión de riesgo -->
-                <div class="guarantee-strip">
-                    <div class="guarantee-item">
-                        <i data-lucide="shield-check"></i>
-                        <span data-i18n="guarantee_1">Garantía de satisfacción</span>
-                    </div>
-                    <div class="guarantee-item">
-                        <i data-lucide="repeat"></i>
-                        <span data-i18n="guarantee_2">Revisiones incluidas</span>
-                    </div>
-                    <div class="guarantee-item">
-                        <i data-lucide="unlock"></i>
-                        <span data-i18n="guarantee_3">El sitio queda 100% tuyo</span>
-                    </div>
-                    <div class="guarantee-item">
-                        <i data-lucide="x-circle"></i>
-                        <span data-i18n="guarantee_4">Sin permanencia obligatoria</span>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- 7. FAQ -->
-        <section class="section alt-bg" id="faq">
-            <div class="container section-container faq-container">
-                <div class="section-header">
-                    <h2 data-i18n="faq_title">Preguntas Frecuentes</h2>
-                    <p data-i18n="faq_sub">Resolvemos las dudas más comunes antes de empezar.</p>
-                </div>
-
-                <div class="faq-list">
-                    <div class="faq-item">
-                        <button type="button" class="faq-question" aria-expanded="false">
-                            <span data-i18n="faq_q1">¿Cuánto tarda mi sitio web?</span>
-                            <i data-lucide="plus" class="faq-icon"></i>
-                        </button>
-                        <div class="faq-answer">
-                            <p data-i18n="faq_a1">Una landing simple suele estar lista en 3 a 7 días. Proyectos más grandes (multipágina o e-commerce) toman de 2 a 4 semanas, según el alcance. Te damos una fecha estimada al inicio.</p>
-                        </div>
-                    </div>
-                    <div class="faq-item">
-                        <button type="button" class="faq-question" aria-expanded="false">
-                            <span data-i18n="faq_q2">¿Cómo es el proceso de pago?</span>
-                            <i data-lucide="plus" class="faq-icon"></i>
-                        </button>
-                        <div class="faq-answer">
-                            <p data-i18n="faq_a2">Trabajamos con un 50% al inicio para arrancar y el 50% restante al entregar, antes de publicar. Sin sorpresas: el precio que acordamos es el que pagas.</p>
-                        </div>
-                    </div>
-                    <div class="faq-item">
-                        <button type="button" class="faq-question" aria-expanded="false">
-                            <span data-i18n="faq_q3">¿El dominio y el hosting están incluidos?</span>
-                            <i data-lucide="plus" class="faq-icon"></i>
-                        </button>
-                        <div class="faq-answer">
-                            <p data-i18n="faq_a3">Te asesoramos y configuramos todo. El costo del dominio y el hosting depende del proveedor, pero te guiamos para elegir la opción más económica y lo dejamos funcionando.</p>
-                        </div>
-                    </div>
-                    <div class="faq-item">
-                        <button type="button" class="faq-question" aria-expanded="false">
-                            <span data-i18n="faq_q4">¿El sitio queda a mi nombre?</span>
-                            <i data-lucide="plus" class="faq-icon"></i>
-                        </button>
-                        <div class="faq-answer">
-                            <p data-i18n="faq_a4">Sí. Al finalizar, el sitio, el dominio y todas las cuentas quedan 100% a tu nombre. Tú eres el dueño total de tu proyecto.</p>
-                        </div>
-                    </div>
-                    <div class="faq-item">
-                        <button type="button" class="faq-question" aria-expanded="false">
-                            <span data-i18n="faq_q5">¿Cuántas revisiones incluye?</span>
-                            <i data-lucide="plus" class="faq-icon"></i>
-                        </button>
-                        <div class="faq-answer">
-                            <p data-i18n="faq_a5">Incluimos rondas de revisión para ajustar el diseño hasta que estés conforme. Queremos que ames tu sitio, no solo que lo aceptes.</p>
-                        </div>
-                    </div>
-                    <div class="faq-item">
-                        <button type="button" class="faq-question" aria-expanded="false">
-                            <span data-i18n="faq_q6">¿Qué pasa después de lanzar?</span>
-                            <i data-lucide="plus" class="faq-icon"></i>
-                        </button>
-                        <div class="faq-answer">
-                            <p data-i18n="faq_a6">Te damos soporte tras el lanzamiento y, si quieres, un plan de mantenimiento mensual opcional para mantener tu sitio rápido, seguro y actualizado.</p>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- 8. CTA FINAL -->
-        <section class="final-cta section">
-            <div class="container cta-container">
-                <h2 data-i18n="cta_title">¿Listo para subir de nivel?</h2>
-                <p data-i18n="cta_sub">No pierdas más clientes por no tener un sitio web profesional.</p>
-                <div class="cta-actions">
-                    <a href="#hero-form" class="btn btn-primary btn-lg" data-i18n="cta_btn">Solicitar cotización ahora</a>
-                    <a href="#" id="ctaWhatsapp" class="btn btn-outline btn-lg" target="_blank" rel="noopener">
-                        <i data-lucide="message-circle"></i>
-                        <span data-i18n="cta_whatsapp">Escríbenos por WhatsApp</span>
-                    </a>
-                </div>
-                <p class="cta-urgency"><i data-lucide="zap"></i> <span data-i18n="cta_urgency">Cupos limitados cada mes para garantizar calidad.</span></p>
-            </div>
-        </section>
     </main>
 
     <footer class="footer">
         <div class="container footer-top">
             <div class="footer-brand">
-                <div class="logo">
-                    <img src="assets/logo.png" alt="North Creative Labs" class="logo-img">
+                <a href="#top" class="logo">
+                    <img src="assets/logo.png" alt="" class="logo-img">
                     <span class="logo-text">North Creative Labs</span>
-                </div>
+                </a>
                 <p class="footer-tagline" data-i18n="footer_tagline">Diseño web premium y accesible para freelancers y negocios locales.</p>
             </div>
 
@@ -779,6 +975,7 @@
                 <a href="#portfolio" data-i18n="nav_portfolio">Portafolio</a>
                 <a href="#pricing" data-i18n="nav_pricing">Precios</a>
                 <a href="#faq" data-i18n="nav_faq">FAQ</a>
+                <a href="https://jeffrymesonm.github.io/templates/" target="_blank" rel="noopener"><span data-i18n="footer_templates">Ver templates</span> <i data-lucide="arrow-up-right"></i></a>
             </div>
 
             <div class="footer-col">
@@ -789,6 +986,8 @@
                 <a id="footerInstagram" href="#" target="_blank" rel="noopener"><i data-lucide="instagram"></i> Instagram</a>
             </div>
         </div>
+
+        <p class="footer-wordmark" aria-hidden="true">North Creative Labs</p>
 
         <div class="container footer-bottom">
             <p data-i18n="footer_copy">&copy; 2026 North Creative Labs. Soluciones digitales premium.</p>
@@ -808,10 +1007,12 @@
     </a>
 
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
-    <script src="translations.js?v=5"></script>
-    <script src="app.js?v=5"></script>
+    <script src="translations.js?v=6"></script>
+    <script src="app.js?v=6"></script>
     <script>
         lucide.createIcons();
     </script>
+    <script src="effects.js?v=1" defer></script>
+    <script type="module" src="tunnel.js?v=1"></script>
 </body>
 </html>
